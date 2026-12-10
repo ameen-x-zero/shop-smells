@@ -21,4 +21,14 @@ public class Order {
     public void setDiscount(double discount) { this.discount = discount; }
     public PaymentMethod getPaymentMethod() { return paymentMethod; }
     public void setPaymentMethod(PaymentMethod m) { this.paymentMethod = m; }
+
+    public double getSubtotal() {
+        double subtotal = 0;
+        for (OrderItem item : items) {
+            subtotal += item.getTotal();
+        }
+        return subtotal;
+    }
+
+    public boolean isCancelled() { return status == OrderStatus.CANCELLED; }
 }

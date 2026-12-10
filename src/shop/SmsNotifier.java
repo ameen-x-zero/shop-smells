@@ -1,31 +1,12 @@
 package shop;
 
-
-public class SmsNotifier {
-    private int sentCount = 0;
-
-    public boolean send(Customer customer, String message) {
-        if (customer == null) {
-            Logger.log("SMS failed: customer is null");
-            return false;
-        }
-        if (message == null || message.trim().isEmpty()) {
-            Logger.log("SMS failed: empty message");
-            return false;
-        }
-        String target = customer.getPhone();
-        if (target == null || target.trim().isEmpty()) {
-            Logger.log("SMS failed: no contact info");
-            return false;
-        }
-        String finalMessage = message.trim();
-        if (finalMessage.length() > 160) {
-            finalMessage = finalMessage.substring(0, 160);
-        }
-        System.out.println("[SMS] to " + target + ": " + finalMessage);
-        sentCount++;
-        return true;
+public class SmsNotifier extends Notifier {
+    public SmsNotifier() {
+        super("SMS");
     }
 
-    public int getSentCount() { return sentCount; }
+    @Override
+    protected String contactOf(Customer customer) {
+        return customer.getPhone();
+    }
 }
